@@ -23,7 +23,7 @@ include_dbt_v2_strict: true
 test_scenarios:
   - name: "Default"
     vars: {}
-    include_incremental: false
+    include_incremental: true
 
   - name: "MDLS"
     vars:
