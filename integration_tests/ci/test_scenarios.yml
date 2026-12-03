@@ -14,6 +14,7 @@ schema_variable_name: "pendo_schema"
 include_databricks_sql: false
 include_sqlserver: false
 include_duckdb: true
+include_lakecompute: true
 include_dbt_v2_strict: true
 
 include_dbt_compile: true
@@ -22,7 +23,7 @@ include_dbt_v2_strict: true
 test_scenarios:
   - name: "Default"
     vars: {}
-    include_incremental: false
+    include_incremental: true
 
   - name: "MDLS"
     vars:

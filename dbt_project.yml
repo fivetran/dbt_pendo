@@ -1,11 +1,11 @@
 config-version: 2
 name: 'pendo'
-version: '1.5.0'
+version: '1.6.0'
 require-dbt-version: [">=1.10.0", "<3.0.0"]
 models:
   pendo:
     intermediate:
-      +materialized: view
+      +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
       +schema: int_pendo
     +materialized: table
     +schema: pendo
@@ -13,7 +13,7 @@ models:
       +schema: stg_pendo
       +materialized: table
       tmp:
-        +materialized: view
+        +materialized: "{{ 'table' if target.type == 'lakecompute' else 'view' }}"
 vars:
   pendo:
     account_history: "{{ source('pendo', 'account_history') }}"
